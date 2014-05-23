@@ -30,18 +30,54 @@
 
 * 交互设定
 
-  - 基本元素
-  - 高级元素
-
-    -  
-
-
   - 基本概念
  
     - 交互元素
     - 位置
     - 层
-    - 页面组织
+    - 动画
+    - 触发器
+    - 页面（Page）
+    - Layer
+    - Master Page
+
+  - 基本元素
+
+    - 文本
+    - 图片
+    - 视频
+    - 音频
+    - SLIDE
+    - LINK
+    - 序列帧（Image Sequence）
+    - BUTTON
+    - Gallery
+
+  - Page/Layer/MasterPage
+
+    - Page
+    - Layer
+    - Master Page
+
+  - 文档设定
+
+    - 演示模式
+    - 页面切换效果
+    - 自适应
+    - 播放器设置
+
+  - 高级元素
+
+    - 地图
+    - Layer
+    - Layer Slide
+    - Binding
+    - Index
+    - HTML Content
+    - Form View
+
+  - 页面组织
+
 * 作品发布
 
   - HTML包
@@ -51,10 +87,21 @@
 
 * 书架
 
-  - 
+  - 基本设置
+  - 生成书架APP
+  - 使用书架
 
-* 个人账户
+    - 作品发布
+    - 作品更新
 
-  - 
+  - 书架自定义
+
+* 个人主页
+* 个人中心
+
+  - 个人信息
+  - 帐号类型
+  - 交易记录
+  - 社会化帐号
 
 * 个人主页
