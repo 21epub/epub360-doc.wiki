@@ -43,6 +43,8 @@
     - 页面（Page）
     - Layer
     - Master Page
+    - 播放器
+    - 作品APP
 
   - 基本元素
 
