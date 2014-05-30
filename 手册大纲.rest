@@ -38,8 +38,8 @@
 
 * 交互设定 *interaction*
 
-  - 设定界面
-  - 基本概念
+  - 设定界面 *user_interface*
+  - 基本概念 *basic_knowledge*
  
     - 交互元素
     - 位置
@@ -52,7 +52,7 @@
     - 播放器
     - 作品APP
 
-  - 基本元素
+  - 基本元素 *basic_element*
 
     - 文本
     - 图片
