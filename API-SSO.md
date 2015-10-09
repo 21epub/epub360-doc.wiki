@@ -52,9 +52,9 @@ demo格式
     * ruby
     * php
     * perl
-    * java
+    * [java](https://github.com/21epub/epub360-doc/blob/master/sso/code/epub360_sso.java)
     * C#
-    * python (v2.x)
+    * [python (v2.x)](https://github.com/21epub/epub360-doc/blob/master/sso/code/epub360_sso.py)
 
 
 **3. 调用方式**
