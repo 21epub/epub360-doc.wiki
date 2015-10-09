@@ -90,16 +90,16 @@ demo格式
 
 
 ## 接口列表 
- 
-  | 名称       | 接口          | 描述                                            | 方法    | 参数  | 返回样例 |
-  |:-----------:|:--------------:|:------------------------------------------|:---------:|:-------:|:------------:|
-  |登录  |  login  | /sso/login/                        | POST|GET |           |                 |
 
-  |创建H5   |  creatbook  | /sso/createbook/                        | POST|GET |           |                 |
-  |作品清单 | list.json      | /sso/list.json                               | GET   | size / page         |                 |
-  |编辑H5   |  edit            | /sso/book/${book_id}/edit           | GET  |           |                 |
-  |发布设置 | publish      | /sso/book/${book_id}/publish       | GET |           |                 |
-  |查看统计 | analytics    |  /sso/book/${book_id}/analytics   | GET |           |                 |
+| 名称       | 接口          | 描述                                            | 方法    | 参数  | 返回格式 |
+|:-----------:|:--------------:|:------------------------------------------|:---------:|:-------:|:------------:|
+|登录  |  login  | /sso/login/                        | POST |     sso      |       json          |
+|注销  |  logout  | /sso/logout/                        | GET |    redirect_to       |     301跳转             |
+|创建H5   |  creatbook  | /sso/createbook/                        | POST or GET |       |   POST 返回json  GET:301跳转到H5编辑界面          |
+|作品清单 | list.json      | /sso/list.json     | GET   | size / page         |   json   |
+|编辑H5   |  edit            | /sso/book/${book_id}/edit           | GET  |   301跳转到H5编辑界面 |   |
+|发布设置 | publish      | /sso/book/${book_id}/publish       | GET |  301跳转到H5编辑界面  |  |
+|查看统计 | analytics    |  /sso/book/${book_id}/analytics   | GET | 301跳转到H5编辑界面  |      |
 
   **list.json**
 
