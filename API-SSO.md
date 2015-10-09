@@ -46,7 +46,6 @@ demo格式
   1. 使用 `第三方域名` domain （调用Epub360接口的域名）作为密码; 第三方密钥（sso_key）做为salt，使用AES算法加密您的json字符串。
   1. 使用Base64编码加密数据，生成token
   1. 使用url转义token，对token特殊字符处理
-  1. If you are using multibyte strings in PHP, use mb_internal_encoding(‘ASCII’); & mb_internal_encoding(); around the SSO generation code
   1. 我们写了一些语言调用的demo，注意替换代码中的domain 和 sso_key （注意大小写）
 
     * ruby
