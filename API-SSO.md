@@ -3,13 +3,13 @@
 
 **用户**：第三方系统已有注册用户
 
-# 用户操作过程
+## 用户操作过程
 
 - `用户` 在 `第三方系统` 内，点击 `创建H5`，将直接打开一个H5编辑器
 - `用户` 在 `第三方系统` 内，可查看到属于自己的H5作品列表
 - `用户` 在 `第三方系统` 内，可基于作品列表，点击功能菜单进行预览、编辑、发布的操作
 
-# 接口规范
+## 接口统一规范
 
  - 数据格式： json
  - 统一调用地址：http://www.epub360.com/sso/xxxx
@@ -34,20 +34,29 @@
 }
 ```
 
-- **远程登录**  /sso/login/
-- **用户注销**  /sso/logout/
+## 准备工作
 - **第三方域名** 
   - 例如 www.example.com
-  - 域名与密钥一一对应
 - **第三方密钥**  
-  - 形式如 49b6bfb3efc7a1049261e12345678901  32位随机字符
+  - 形式如 49b6bfb3efc7a1049261e12345678901  ｀32位随机字符
   - 需要通过Epub360开发者中心获取，前期由Epub360提供
+  - 域名与密钥一一对应
 
-# 第三方接入过程说明
+## 第三方接入过程说明
 
-1. 准备好json格式的用户数据，如下格式
+1. 首先将需要访问Epub360系统的用户信息，转换成json格式:
 
-  ```javascript
+| 参数名称 | 是否必须  | 类型 | 缺省| 描述 |
+|:------------:|:------------:|:------:|:------:|:------:|
+|guid|是|string||第三方系统内用户唯一ID，一般为user_id|
+| expires|否|Timestamp|不过期|用户过期时间， 格式：YYYY-MM-DD HH:MM:SS . 默认为不过期|
+|email|否|string||用户的邮箱地址，用户可以接受Epub360的通知|
+|display_name|否|string|匿名用户|用户的昵称|
+|phone|否|string||用户的手机，用于接收Epub360通知|
+| avatar_url |否|string||用户的头像地址，必须以http://或https://开头的url|
+
+demo格式
+  ```json
 {"guid":1309454729,"display_name":"Example User","email":"example@test.com"}
 ```
 2. 按要求完成加密，生成token
@@ -105,11 +114,3 @@
 
 # 用户数据
 
-| 参数名称 | 是否必须  | 类型 | 缺省| 描述 |
-|:------------:|:------------:|:------:|:------:|:------:|
-|guid|是|string||第三方系统内用户唯一ID|
-| expires|是|Timestamp||token超期时间：YYYY-MM-DD HH:MM:SS and is in GMT. Defaults to never expiring.|
-|email|是|string||用户的邮箱地址|
-|display_name|否|string||用户的昵称|
-|phone|否|string||用户的手机|
-| avatar_url |否|string||用户的头像地址，必须以http://或https://开头|
