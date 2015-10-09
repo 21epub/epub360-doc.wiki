@@ -14,23 +14,23 @@
  - 数据格式： json
  - 统一调用地址：http://www.epub360.com/sso/xxxx
  - 正确时返回格式如下：
-```json
+```javascript
 {
-  "msg": "success",
-  "code": 200,
-  "data": {
-    "numpages": 1,
-    "sum": 1,
-    "page": 1,
-    "results": []
+  "msg": "success", \\提示信息
+  "code": 200,  \\返回码 200为正确，其他为错误码
+  "data": {      \\返回的数据 
+    "numpages": 1,  \\总页数
+    "sum": 1,   \\总数
+    "page": 1,  \\当前页
+    "results": [] \\结果数组 长度可能为0，1，many
   }
 }
 ```
 - 错误时返回格式：
-```json
+```javascript
 {
-  "msg": "need login",
-  "code": 403
+  "msg": "need login", \\错误提示信息
+  "code": 403  \\不为200 为错误编码
 }
 ```
 
@@ -44,7 +44,9 @@
 
 ## 第三方接入过程说明
 
-1. 首先将需要访问Epub360系统的用户信息，转换成json格式:
+ **1. 首先将需要访问Epub360系统的用户信息，转换成json格式**
+
+用户信息：
 
 | 参数名称 | 是否必须  | 类型 | 缺省| 描述 |
 |:------------:|:------------:|:------:|:------:|:------:|
@@ -59,20 +61,36 @@ demo格式
   ```json
 {"guid":1309454729,"display_name":"Example User","email":"example@test.com"}
 ```
-2. 按要求完成加密，生成token
+**2. 生成sso加密的token**
 
-3. 登录方式
+  将json用户数据加密成token，授权用户访问Epub360
 
-  3.1 浏览器通过GET或POST方式登录
+  1. 使用 `第三方域名` domain （调用Epub360接口的域名）作为密码; 第三方密钥（sso_key）做为salt，使用AES算法加密您的json字符串。
+  1. 使用Base64编码加密数据，生成token
+  1. 使用url转义token，对token特殊字符处理
+  1. If you are using multibyte strings in PHP, use mb_internal_encoding(‘ASCII’); & mb_internal_encoding(); around the SSO generation code
+  1. 我们写了一些语言调用的demo，注意替换代码中的domain 和 sso_key （注意大小写）
+
+    * ruby
+    * php
+    * perl
+    * java
+    * C#
+    * python (v2.x)
+
+
+**3. 调用方式**
+
+  3.1 浏览器通过GET或POST方式调用
 
     POST ： www.epub360.com/sso/login/
     参数：sso=TOKEN
 
-  3.2 在操作过程中，通过附加参数的方式，如
+  3.2 在操作过程中，可通过附加参数的方式，如
 
         http://www.epub360.com/sso/createbook?sso=TOKEN
 
-4. 常规API ( /sso/{method}  | /sso/book/{method})
+## API整理 
  
   | 名称       | 接口          | 描述                                            | 方法    | 参数  | 返回样例 |
   |:-----------:|:--------------:|:------------------------------------------|:---------:|:-------:|:------------:|
@@ -113,4 +131,3 @@ demo格式
 ```
 
 # 用户数据
-
