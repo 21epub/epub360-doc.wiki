@@ -59,12 +59,12 @@ demo格式
 
 **3. 调用方式**
 
-  3.1 浏览器通过GET或POST方式调用
+  - 浏览器通过GET或POST方式调用
 
     POST ： www.epub360.com/sso/login/
     参数：sso=TOKEN
 
-  3.2 在操作过程中，可通过附加参数的方式，如
+  - 在操作过程中，可通过附加参数的方式，如
 
         http://www.epub360.com/sso/createbook?sso=TOKEN
 
@@ -100,7 +100,7 @@ demo格式
 |:-----------:|:--------------:|:------------------------------------------|:---------:|:-------:|:------------:|
 |登录  |  login  | /sso/login/                        | POST |     sso      |       json          |
 |注销  |  logout  | /sso/logout/                        | GET |    redirect_to       |     301跳转             |
-|创建H5   |  creatbook  | /sso/createbook/                        | POST or GET |       |   POST 返回json  GET:301跳转到H5编辑界面          |
+|创建H5   |  creatbook  | /sso/createbook/                        | POST or GET |   sso    |   POST 返回json  GET:301跳转到H5编辑界面          |
 |作品清单 | list.json      | /sso/list.json     | GET   | size / page         |   json   |
 |编辑H5   |  edit            | /sso/book/${book_id}/edit           | GET  |    | 301跳转到H5编辑界面  |
 |发布设置 | publish      | /sso/book/${book_id}/publish       | GET |   | 301跳转到H5编辑界面 |
