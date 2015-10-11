@@ -2,6 +2,7 @@
 
 | version | date | editor | note |
 |:-----------:|:-----------:|:-----------:|:-----------:|
+| 1.001 | 2015-10-11 | wangjian | 为方便调试，[login&creatbook接口支持传参referer](#referer%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)  | 
 | 1.0 | 2015-10-09 | wangjian | 初始化 | 
 
 ## 关键词
@@ -60,12 +61,16 @@ demo格式
 
   - 浏览器通过GET或POST方式调用
 
-    POST ： www.epub360.com/sso/login/
-    参数：sso=TOKEN
+    - POST ： www.epub360.com/sso/login/
+      - 参数：sso=TOKEN
+      - 参数：referer=http://www.exmaple.com 注意是包含`http://`的完整url
 
-  - 在操作过程中，可通过附加参数的方式，如
+    - GET:
+        - http://www.epub360.com/sso/createbook?sso=TOKEN&referer=http://www.exmaple.com
 
-        http://www.epub360.com/sso/createbook?sso=TOKEN
+### referer参数说明
+    - 服务器优先获取HTTP_REFERER；没有的情况下从http参数中找`referer`
+    - 因此上线后，因为用户调用会带上HTTP_REFERER，不需要传referer参。
 
 ## 接口统一规范
 
@@ -97,9 +102,9 @@ demo格式
 
 | 名称       | 接口          | 描述                                            | 方法    | 参数  | 返回格式 |
 |:-----------:|:--------------:|:------------------------------------------|:---------:|:-------:|:------------:|
-|登录  |  login  | /sso/login/                        | POST |     sso      |       json          |
+|登录  |  login  | /sso/login/                        | POST |     sso / referer     |       json          |
 |注销  |  logout  | /sso/logout/                        | GET |    redirect_to       |     301跳转             |
-|创建H5   |  creatbook  | /sso/createbook/                        | POST or GET |   sso    |   POST 返回json  GET:301跳转到H5编辑界面          |
+|创建H5   |  creatbook  | /sso/createbook/                        | POST or GET |   sso / referer   |   POST 返回json  GET:301跳转到H5编辑界面          |
 |作品清单 | list.json      | /sso/list.json     | GET   | size / page         |   json   |
 |编辑H5   |  edit            | /sso/book/${book_id}/edit           | GET  |    | 301跳转到H5编辑界面  |
 |发布设置 | publish      | /sso/book/${book_id}/publish       | GET |   | 301跳转到H5编辑界面 |
