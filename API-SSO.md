@@ -2,7 +2,8 @@
 
 | version | date | editor | note |
 |:-----------:|:-----------:|:-----------:|:-----------:|
-| 1.001 | 2015-10-11 | wangjian | 为方便调试，[login&creatbook接口支持传参referer](#referer%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)  | 
+| 1.001 | 2015-10-11 | wangjian |1. 为方便调试，[login&creatbook接口支持传参referer](#referer%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E) 
+| | | |2.  添加错误编码表 | 
 | 1.0 | 2015-10-09 | wangjian | 初始化 | 
 
 ## 关键词
@@ -96,7 +97,15 @@ demo格式
   "code": 403  \\不为200 为错误编码
 }
 ```
+   - ERROR CODES
 
+| code | key | note | 
+|:-----------:|:--------------:|:--------------:|
+| 400 | PARAM_NOT_ACCEPTED | 传参不对 | 
+| 401 | NOT_LOGIN | 未登录，请先登录 |
+| 402 | PARAM_REQUIRED | 缺少参数 具体参看msg | 
+| 403 | FORBIDDEN | 权限不够，具体参看msg |
+| 404 | NOT_FOUND | 未找到您的xxx 具体参看msg |
 
 ## 接口列表 
 
